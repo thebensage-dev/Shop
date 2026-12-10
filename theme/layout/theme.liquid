@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ shop.name }}</title>
+    {% render 'bridge' %}
+    <script>window.bridge.leave();</script>
+    <style>html,body{margin:0;background:#f7f8fa}@media (prefers-color-scheme:dark){html,body{background:#18191b}}</style>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <noscript><p><a href="{{ settings.home_url }}">Continue to {{ shop.name }}</a></p></noscript>
+    <div hidden>{{ content_for_layout }}</div>
+  </body>
+</html>

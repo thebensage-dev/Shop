@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+
+# Written by npm run codegen: collapsed in GitHub's diffs.
+src/types/storefront.*.d.ts linguist-generated=true

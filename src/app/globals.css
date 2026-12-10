@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@thebensage-dev/ui/styles.css";
+
+.prose-product {
+  & p {
+    @apply mt-3 leading-relaxed text-foreground-muted;
+  }
+  & ul {
+    @apply mt-3 list-disc space-y-1 pl-5 text-foreground-muted;
+  }
+  & strong {
+    @apply font-semibold text-foreground;
+  }
+}

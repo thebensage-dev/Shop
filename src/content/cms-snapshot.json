@@ -1,0 +1,995 @@
+{
+  "site": "shop",
+  "pages": [
+    {
+      "id": 18,
+      "site": 3,
+      "title": "TheBensage Store",
+      "layout": [
+        {
+          "id": "6b1ab053aeb1280001c511ab",
+          "eyebrow": "Sample store · Shopify",
+          "headline": "Everyday goods,",
+          "highlight": "checked out on Shopify.",
+          "intro": "{name} is a demo: browse the catalogue, fill a cart and pay with a test card. Products, carts and orders live in Shopify; this site is the shop window.",
+          "blockName": null,
+          "actions": [
+            {
+              "id": "6b1ab053aeb1280001c511a9",
+              "label": "Shop everything",
+              "style": "primary",
+              "size": "default",
+              "icon": "ArrowRight",
+              "iconPosition": "end",
+              "link": {
+                "type": "page",
+                "newTab": null,
+                "page": 19,
+                "url": null,
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            },
+            {
+              "id": "6b1ab053aeb1280001c511aa",
+              "label": "Browse collections",
+              "style": "secondary",
+              "size": "default",
+              "icon": null,
+              "iconPosition": "end",
+              "link": {
+                "type": "page",
+                "newTab": null,
+                "page": 21,
+                "url": null,
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            }
+          ],
+          "blockType": "shopHero"
+        },
+        {
+          "id": "6b1ab053aeb1280001c511ac",
+          "eyebrow": "Collections",
+          "title": "Shop by collection",
+          "intro": "The catalogue grouped the way the store owner set it up in Shopify.",
+          "limit": 3,
+          "blockName": null,
+          "blockType": "shopCollections",
+          "labels": {
+            "shopCollection": "Shop {title}",
+            "allCollections": "All {count} collections"
+          }
+        },
+        {
+          "id": "6b1ab053aeb1280001c511ad",
+          "eyebrow": "Popular",
+          "title": "Popular right now",
+          "intro": "Shopify's best sellers, straight from the Storefront API.",
+          "limit": 8,
+          "sortMenu": false,
+          "blockName": null,
+          "blockType": "shopProducts",
+          "labels": {
+            "noProducts": "No products yet. Run npm run seed to add the sample catalogue."
+          }
+        }
+      ],
+      "navLabel": "Home",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/",
+      "width": "full",
+      "backdrop": "none",
+      "inSitemap": true,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab052aeb1280001c511a0",
+          "doc": 18,
+          "url": "/",
+          "label": "Home"
+        }
+      ],
+      "parent": null,
+      "meta": {
+        "title": "TheBensage Store",
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:47.408Z",
+      "createdAt": "2026-12-10T13:59:46.076Z",
+      "_status": "published"
+    },
+    {
+      "id": 24,
+      "site": 3,
+      "title": "Cart",
+      "layout": [
+        {
+          "id": "6b1ab055aeb1280001c511b6",
+          "eyebrow": "Cart",
+          "title": "Your cart",
+          "intro": "{items}, ready for Shopify's test checkout.",
+          "blockName": null,
+          "blockType": "shopCart",
+          "labels": {
+            "itemOne": "{count} item",
+            "itemMany": "{count} items",
+            "emptyTitle": "Your cart is empty",
+            "emptyBody": "Products you add to your cart appear here.",
+            "startShopping": "Start shopping",
+            "each": "{price} each",
+            "quantity": "Quantity",
+            "oneFewer": "One fewer",
+            "oneMore": "One more",
+            "remove": "Remove {title}",
+            "summary": "Summary",
+            "items": "Items",
+            "subtotal": "Subtotal",
+            "shippingNote": "Shipping and taxes are worked out at checkout.",
+            "checkout": "Checkout",
+            "testCard": "Test mode: pay with card number 1, any future expiry date and any security code.",
+            "breadcrumb": "Breadcrumb"
+          }
+        }
+      ],
+      "navLabel": "Cart",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/cart",
+      "width": "wide",
+      "backdrop": "none",
+      "inSitemap": false,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab053aeb1280001c511a8",
+          "doc": 24,
+          "url": "/cart",
+          "label": "Cart"
+        }
+      ],
+      "parent": null,
+      "meta": {
+        "title": null,
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:49.118Z",
+      "createdAt": "2026-12-10T13:59:47.228Z",
+      "_status": "published"
+    },
+    {
+      "id": 21,
+      "site": 3,
+      "title": "Collections",
+      "layout": [
+        {
+          "id": "6b1ab054aeb1280001c511b1",
+          "eyebrow": "Catalogue",
+          "heading": null,
+          "intro": "The catalogue, grouped the way the store owner set it up in Shopify.",
+          "breadcrumbs": true,
+          "breadcrumbsLabel": "Breadcrumb",
+          "blockName": null,
+          "actions": [],
+          "blockType": "pageHeader"
+        },
+        {
+          "id": "6b1ab054aeb1280001c511b2",
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "limit": null,
+          "blockName": null,
+          "blockType": "shopCollections",
+          "labels": {
+            "shopCollection": "Shop {title}",
+            "allCollections": "All {count} collections"
+          }
+        }
+      ],
+      "navLabel": "Collections",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/collections",
+      "width": "wide",
+      "backdrop": "none",
+      "inSitemap": true,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab052aeb1280001c511a4",
+          "doc": 21,
+          "url": "/collections",
+          "label": "Collections"
+        }
+      ],
+      "parent": null,
+      "meta": {
+        "title": null,
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:48.293Z",
+      "createdAt": "2026-12-10T13:59:46.743Z",
+      "_status": "published"
+    },
+    {
+      "id": 22,
+      "site": 3,
+      "title": "Collection",
+      "layout": [
+        {
+          "id": "6b1ab054aeb1280001c511b3",
+          "blockName": null,
+          "blockType": "shopCollection",
+          "labels": {
+            "eyebrow": "Collection · {count} products",
+            "empty": "Nothing in this collection yet.",
+            "breadcrumb": "Breadcrumb"
+          }
+        }
+      ],
+      "navLabel": "Collection",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/collections/[handle]",
+      "width": "wide",
+      "backdrop": "none",
+      "inSitemap": false,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab052aeb1280001c511a5",
+          "doc": 21,
+          "url": "/collections",
+          "label": "Collections"
+        },
+        {
+          "id": "6b1ab052aeb1280001c511a6",
+          "doc": 22,
+          "url": "/collections/[handle]",
+          "label": "Collection"
+        }
+      ],
+      "parent": 21,
+      "meta": {
+        "title": null,
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:48.736Z",
+      "createdAt": "2026-12-10T13:59:46.925Z",
+      "_status": "published"
+    },
+    {
+      "id": 19,
+      "site": 3,
+      "title": "All products",
+      "layout": [
+        {
+          "id": "6b1ab053aeb1280001c511ae",
+          "eyebrow": "Catalogue",
+          "heading": null,
+          "intro": "{count} products across apparel, drinkware, desk and home.",
+          "breadcrumbs": true,
+          "breadcrumbsLabel": "Breadcrumb",
+          "blockName": null,
+          "actions": [],
+          "blockType": "pageHeader"
+        },
+        {
+          "id": "6b1ab053aeb1280001c511af",
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "limit": null,
+          "sortMenu": true,
+          "blockName": null,
+          "blockType": "shopProducts",
+          "labels": {
+            "noProducts": "No products yet. Run npm run seed to add the sample catalogue."
+          }
+        }
+      ],
+      "navLabel": "All products",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/products",
+      "width": "wide",
+      "backdrop": "none",
+      "inSitemap": true,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab052aeb1280001c511a1",
+          "doc": 19,
+          "url": "/products",
+          "label": "All products"
+        }
+      ],
+      "parent": null,
+      "meta": {
+        "title": null,
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:47.628Z",
+      "createdAt": "2026-12-10T13:59:46.334Z",
+      "_status": "published"
+    },
+    {
+      "id": 20,
+      "site": 3,
+      "title": "Product",
+      "layout": [
+        {
+          "id": "6b1ab054aeb1280001c511b0",
+          "blockName": null,
+          "blockType": "shopProduct",
+          "labels": {
+            "quantity": "Quantity",
+            "addToCart": "Add to cart",
+            "adding": "Adding…",
+            "soldOut": "Sold out",
+            "unavailable": "Unavailable",
+            "noCombination": "That combination isn't available.",
+            "viewCart": "View cart",
+            "showPhoto": "Show photo {n} of {total}",
+            "relatedEyebrow": "More to see",
+            "relatedTitle": "You might also like",
+            "breadcrumb": "Breadcrumb"
+          }
+        }
+      ],
+      "navLabel": "Product",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/products/[handle]",
+      "width": "wide",
+      "backdrop": "none",
+      "inSitemap": false,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab052aeb1280001c511a2",
+          "doc": 19,
+          "url": "/products",
+          "label": "All products"
+        },
+        {
+          "id": "6b1ab052aeb1280001c511a3",
+          "doc": 20,
+          "url": "/products/[handle]",
+          "label": "Product"
+        }
+      ],
+      "parent": 19,
+      "meta": {
+        "title": null,
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:48.087Z",
+      "createdAt": "2026-12-10T13:59:46.533Z",
+      "_status": "published"
+    },
+    {
+      "id": 23,
+      "site": 3,
+      "title": "Search",
+      "layout": [
+        {
+          "id": "6b1ab054aeb1280001c511b4",
+          "eyebrow": "Catalogue",
+          "heading": null,
+          "intro": "Search every product's name, description and tags.",
+          "breadcrumbs": true,
+          "breadcrumbsLabel": "Breadcrumb",
+          "blockName": null,
+          "actions": [],
+          "blockType": "pageHeader"
+        },
+        {
+          "id": "6b1ab054aeb1280001c511b5",
+          "blockName": null,
+          "blockType": "shopSearch",
+          "labels": {
+            "label": "Search products",
+            "placeholder": "Mugs, hoodies, notebooks…",
+            "button": "Search",
+            "resultsOne": "{count} result for “{search}”",
+            "resultsMany": "{count} results for “{search}”",
+            "noMatchesTitle": "No matches",
+            "noMatchesBody": "Try a shorter word, or browse the collections."
+          }
+        }
+      ],
+      "navLabel": "Search",
+      "icon": null,
+      "cardLabel": null,
+      "summary": null,
+      "path": "/search",
+      "width": "wide",
+      "backdrop": "none",
+      "inSitemap": true,
+      "breadcrumbs": [
+        {
+          "id": "6b1ab053aeb1280001c511a7",
+          "doc": 23,
+          "url": "/search",
+          "label": "Search"
+        }
+      ],
+      "parent": null,
+      "meta": {
+        "title": null,
+        "description": null
+      },
+      "updatedAt": "2026-12-10T13:59:48.940Z",
+      "createdAt": "2026-12-10T13:59:47.102Z",
+      "_status": "published"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "_order": "a0",
+      "title": "User Directory",
+      "description": "Search, filter and manage a directory of users. Server Components read from the API, Server Actions send each edit with your sign-in token, and a card or table view remembers your choice.",
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "Server Actions",
+        "Tailwind v4"
+      ],
+      "address": "USER_DIRECTORY_URL",
+      "fallbackUrl": "http://localhost:3000",
+      "cta": null,
+      "source": "https://github.com/thebensage-dev/UserDirectory",
+      "page": null,
+      "updatedAt": "2026-11-28T01:42:47.119Z",
+      "createdAt": "2026-11-27T22:58:00.750Z"
+    },
+    {
+      "id": 2,
+      "_order": "a1",
+      "title": "API",
+      "description": "A general-use REST API that the User Directory runs on. Its first feature is a user directory with accent-insensitive search, filters and paging in PostgreSQL, OpenAPI with interactive docs, and writes signed in through authentik and logged per change.",
+      "tags": [
+        ".NET",
+        "Entity Framework Core",
+        "PostgreSQL",
+        "OpenAPI"
+      ],
+      "address": "API_URL",
+      "fallbackUrl": "http://localhost:3002",
+      "cta": "Browse the API",
+      "source": "https://github.com/thebensage-dev/Api",
+      "page": 10,
+      "updatedAt": "2026-11-28T01:42:47.160Z",
+      "createdAt": "2026-11-27T22:58:00.778Z"
+    },
+    {
+      "id": 3,
+      "_order": "a2",
+      "title": "Shared UI",
+      "description": "The design system behind these sites: React components, hooks and one role-based colour palette that also brands the sign-in pages and emails, published as an npm package on GitHub Packages and documented in Storybook.",
+      "tags": [
+        "React 19",
+        "Storybook 10",
+        "Tailwind v4",
+        "Vitest"
+      ],
+      "address": "STORYBOOK_URL",
+      "fallbackUrl": "http://localhost:6006",
+      "cta": "See the design system",
+      "source": "https://github.com/thebensage-dev/SharedUI",
+      "page": 5,
+      "updatedAt": "2026-11-28T01:42:47.197Z",
+      "createdAt": "2026-11-27T22:58:00.825Z"
+    },
+    {
+      "id": 4,
+      "_order": "a3",
+      "title": "CMS",
+      "description": "The content behind both sites, in a self-hosted Payload CMS: pages built from blocks, Live Preview beside the editor, drafts, an image library and single sign-on, with read-only access for anyone who asks.",
+      "tags": [
+        "Payload 3",
+        "Next.js 16",
+        "PostgreSQL",
+        "Live Preview"
+      ],
+      "address": "CMS_PUBLIC_URL",
+      "fallbackUrl": "http://localhost:3003",
+      "cta": "See how it works",
+      "source": "https://github.com/thebensage-dev/Cms",
+      "page": 6,
+      "updatedAt": "2026-11-28T01:42:47.236Z",
+      "createdAt": "2026-11-27T22:58:00.873Z"
+    },
+    {
+      "id": 5,
+      "_order": "a4",
+      "title": "Shop",
+      "description": "A headless Shopify storefront on its own subdomain. Server Components read the catalogue through the Storefront API, Server Actions keep a Shopify cart, and checkout is Shopify's own, branded to match the sites and in test mode.",
+      "tags": [
+        "Next.js 16",
+        "Shopify Storefront API",
+        "Server Actions",
+        "Tailwind v4"
+      ],
+      "address": "SHOP_URL",
+      "fallbackUrl": "http://shopify.localhost:8080",
+      "cta": "Open the shop",
+      "source": "https://github.com/thebensage-dev/Shop",
+      "page": 17,
+      "updatedAt": "2026-12-10T10:22:39.600Z",
+      "createdAt": "2026-12-10T10:22:39.600Z"
+    }
+  ],
+  "settings": {
+    "id": 3,
+    "label": "Shop",
+    "name": "TheBensage Store",
+    "blockSets": [
+      "shop"
+    ],
+    "slug": "shop",
+    "subdomain": "shopify",
+    "headline": "A sample store built on Shopify's Storefront API, part of TheBensage's portfolio.",
+    "role": null,
+    "email": null,
+    "githubUrl": null,
+    "header": {
+      "nav": [
+        {
+          "id": "6b1ab055aeb1280001c511b7",
+          "label": "Products",
+          "icon": null,
+          "wideOnly": null,
+          "link": {
+            "type": "page",
+            "newTab": null,
+            "page": 19,
+            "url": null,
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        },
+        {
+          "id": "6b1ab055aeb1280001c511b8",
+          "label": "Collections",
+          "icon": null,
+          "wideOnly": null,
+          "link": {
+            "type": "page",
+            "newTab": null,
+            "page": 21,
+            "url": null,
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        },
+        {
+          "id": "6b1ab055aeb1280001c511b9",
+          "label": "Search",
+          "icon": "Search",
+          "wideOnly": null,
+          "link": {
+            "type": "page",
+            "newTab": null,
+            "page": 23,
+            "url": null,
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        },
+        {
+          "id": "6b1ab055aeb1280001c511ba",
+          "label": "Cart",
+          "icon": null,
+          "wideOnly": null,
+          "link": {
+            "type": "page",
+            "newTab": null,
+            "page": 24,
+            "url": null,
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        }
+      ],
+      "labels": {
+        "signIn": null,
+        "signOut": null,
+        "account": null,
+        "theme": null
+      }
+    },
+    "footer": {
+      "tagline": "A demo of a headless Shopify storefront, part of TheBensage's portfolio.",
+      "owner": "TheBensage",
+      "groups": [
+        {
+          "id": "6b1ab055aeb1280001c511be",
+          "title": "Shop",
+          "links": [
+            {
+              "id": "6b1ab055aeb1280001c511bb",
+              "label": "Overview",
+              "icon": null,
+              "link": {
+                "type": "page",
+                "newTab": null,
+                "page": 18,
+                "url": null,
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            },
+            {
+              "id": "6b1ab055aeb1280001c511bc",
+              "label": "All products",
+              "icon": null,
+              "link": {
+                "type": "page",
+                "newTab": null,
+                "page": 19,
+                "url": null,
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            },
+            {
+              "id": "6b1ab055aeb1280001c511bd",
+              "label": "Collections",
+              "icon": null,
+              "link": {
+                "type": "page",
+                "newTab": null,
+                "page": 21,
+                "url": null,
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "6b1ab055aeb1280001c511c1",
+          "title": "More from TheBensage",
+          "links": [
+            {
+              "id": "6b1ab055aeb1280001c511bf",
+              "label": "Portfolio",
+              "icon": null,
+              "link": {
+                "type": "mainSite",
+                "newTab": null,
+                "page": null,
+                "url": "/",
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            },
+            {
+              "id": "6b1ab055aeb1280001c511c0",
+              "label": "Source code",
+              "icon": null,
+              "link": {
+                "type": "url",
+                "newTab": true,
+                "page": null,
+                "url": "https://github.com/thebensage-dev/Shop",
+                "project": null,
+                "projectTarget": "default",
+                "requestApp": null,
+                "anchor": null,
+                "download": null
+              }
+            }
+          ]
+        }
+      ],
+      "legal": [
+        {
+          "id": "6b1ab055aeb1280001c511c2",
+          "label": "Privacy",
+          "link": {
+            "type": "mainSite",
+            "newTab": null,
+            "page": null,
+            "url": "/privacy",
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        },
+        {
+          "id": "6b1ab055aeb1280001c511c3",
+          "label": "Cookies",
+          "link": {
+            "type": "mainSite",
+            "newTab": null,
+            "page": null,
+            "url": "/privacy#cookies",
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        },
+        {
+          "id": "6b1ab055aeb1280001c511c4",
+          "label": "Terms",
+          "link": {
+            "type": "mainSite",
+            "newTab": null,
+            "page": null,
+            "url": "/terms",
+            "project": null,
+            "projectTarget": "default",
+            "requestApp": null,
+            "anchor": null,
+            "download": null
+          }
+        }
+      ]
+    },
+    "interface": {
+      "header": {
+        "menu": "Menu",
+        "nav": "Main",
+        "newTab": "(opens in a new tab)",
+        "light": "Light theme",
+        "system": "Match system theme",
+        "dark": "Dark theme"
+      },
+      "footer": {
+        "nav": "Footer",
+        "newTab": "(opens in a new tab)",
+        "rights": "All rights reserved."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "This shop uses only essential cookies: one keeps your cart, one remembers your theme. Shopify's checkout sets its own.",
+        "dismiss": "Got it",
+        "details": "Cookie details",
+        "region": "Cookie notice"
+      }
+    },
+    "directory": {
+      "contactEmail": null,
+      "contactSubject": "User Directory access",
+      "commonCountries": [],
+      "form": {
+        "addTitle": "Add new user",
+        "editTitle": "Edit user",
+        "addIntro": "Fields marked optional can be filled in later.",
+        "editIntro": "Update {name}'s details.",
+        "tryItOut": "Try it out: every field is checked, but saving needs an account.",
+        "close": "Close",
+        "optional": "(optional)",
+        "fullName": "Full name",
+        "fullNamePlaceholder": "e.g. Jane Doe",
+        "email": "Email",
+        "emailPlaceholder": "jane@example.com",
+        "phone": "Phone",
+        "phonePlaceholder": "+44 7700 900123",
+        "age": "Age",
+        "agePlaceholder": "18–120",
+        "country": "Country",
+        "selectCountry": "Select country",
+        "commonCountries": "Common",
+        "allCountries": "All countries",
+        "city": "City",
+        "cityPlaceholder": "e.g. Manchester",
+        "jobTitle": "Job title",
+        "jobTitlePlaceholder": "e.g. Product designer",
+        "interests": "Interests",
+        "interestsCount": "{selected} of {max} selected",
+        "bio": "Bio",
+        "bioPlaceholder": "A sentence or two about them",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "add": "Add user",
+        "adding": "Adding…",
+        "saved": "Saved changes to {name}",
+        "added": "Added {name}"
+      },
+      "delete": {
+        "title": "Delete user?",
+        "body": "{name} will be removed permanently. This can't be undone.",
+        "confirm": "Delete",
+        "busy": "Deleting…",
+        "cancel": "Cancel",
+        "deleted": "Deleted {name}",
+        "failed": "Couldn't delete {name}. Please try again.",
+        "refused": "{name} is still here: only editors can delete users.",
+        "emailForAccess": "Email me for access"
+      },
+      "refusals": {
+        "signInRequired": "Please sign in to make changes.",
+        "editAccessRequired": "Your account can't make changes yet.",
+        "notFound": "That user no longer exists.",
+        "fixFields": "Please fix the highlighted fields.",
+        "emailTaken": "That email is already in use.",
+        "emailTakenField": "Another user already has this email"
+      },
+      "access": {
+        "visitorRefused": "Everything you entered passed the checks, but visitors can't save changes. I'm happy to give you temporary access to try the rest.",
+        "memberRefused": "Everything you entered passed the checks, but your account doesn't have edit access yet. Ask for it and I'll approve it.",
+        "requestAccess": "Request access",
+        "requestEditAccess": "Request edit access",
+        "emailForAccess": "Email me for access",
+        "signIn": "Sign in",
+        "visitorLead": "You're browsing as a visitor.",
+        "visitorBody": "Try adding or editing someone to see the form checks at work; saving changes needs an account.",
+        "visitorWithRequest": "{request} and I'll approve it, or {email}.",
+        "visitorWithoutRequest": "I'm happy to create one and give you temporary access: {email}.",
+        "emailMe": "email me",
+        "memberLead": "You're signed in, but can't edit yet.",
+        "memberBody": "Try adding or editing someone to see the form checks at work.",
+        "memberRequest": "{request} and I'll approve it.",
+        "memberRefresh": "Already approved? {refresh}.",
+        "refreshLink": "Refresh your sign-in"
+      },
+      "requestSent": {
+        "title": "Request sent",
+        "body": "Thanks for asking. I've been notified and will look at it soon. Your account already works across the site; once editing is approved you'll get an email, and you can make changes here.",
+        "button": "Got it"
+      },
+      "errorPage": {
+        "title": "Something went wrong",
+        "body": "The page couldn't be loaded. Check the server is running and try again.",
+        "retry": "Try again"
+      }
+    },
+    "shop": {
+      "banner": {
+        "text": "Demo store: checkout runs in Shopify's test mode, so no real orders or payments."
+      },
+      "header": {
+        "cartCount": "Cart ({count})"
+      },
+      "sort": {
+        "label": "Sort by",
+        "menu": "Sort products",
+        "featured": "Featured",
+        "newest": "Newest",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low",
+        "title": "A to Z"
+      },
+      "price": {
+        "from": "From",
+        "was": "Was",
+        "soldOut": "Sold out"
+      },
+      "cartMessages": {
+        "added": "Added to your cart.",
+        "pickOption": "Pick an option first.",
+        "failed": "Something went wrong. Please try again."
+      },
+      "errorPage": {
+        "eyebrow": "Something went wrong",
+        "title": "The shop can't load right now",
+        "body": "We couldn't reach the store. Please try again in a moment.",
+        "retry": "Try again"
+      }
+    },
+    "preview": {
+      "label": "You're previewing unpublished changes.",
+      "exit": "Back to the published site"
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "We couldn't find that",
+      "back": "See all products",
+      "body": "The product or page may have been removed, or the link is mistyped."
+    },
+    "updatedAt": "2026-12-10T13:59:49.275Z",
+    "createdAt": "2026-12-10T13:43:07.109Z",
+    "address": "http://shopify.localhost:8080"
+  },
+  "media": [
+    {
+      "id": 5,
+      "alt": "Storybook's colour palette: each role, such as background, surface and primary, with its light and dark value and what it's for.",
+      "updatedAt": "2026-11-27T22:57:58.673Z",
+      "createdAt": "2026-11-27T22:57:58.673Z",
+      "url": "http://cms.localhost:8080/api/media/file/storybook-colours.webp",
+      "thumbnailURL": null,
+      "filename": "storybook-colours.webp",
+      "mimeType": "image/webp",
+      "filesize": 87476,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": 4,
+      "alt": "Storybook's page for the PageIntro component: the component list on the left, a live example and the table of its props.",
+      "updatedAt": "2026-11-27T22:57:58.666Z",
+      "createdAt": "2026-11-27T22:57:58.666Z",
+      "url": "http://cms.localhost:8080/api/media/file/storybook-component.webp",
+      "thumbnailURL": null,
+      "filename": "storybook-component.webp",
+      "mimeType": "image/webp",
+      "filesize": 54262,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": 3,
+      "alt": "The Portfolio site's settings in the CMS, with tabs for general details, header, footer, interface wording, preview and the page-not-found message.",
+      "updatedAt": "2026-11-27T22:57:58.659Z",
+      "createdAt": "2026-11-27T22:57:58.659Z",
+      "url": "http://cms.localhost:8080/api/media/file/cms-site-settings.webp",
+      "thumbnailURL": null,
+      "filename": "cms-site-settings.webp",
+      "mimeType": "image/webp",
+      "filesize": 36798,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": 2,
+      "alt": "Editing the CMS page in the CMS: its blocks listed on the left, and the page itself on the right in Live Preview.",
+      "updatedAt": "2026-11-27T22:57:58.653Z",
+      "createdAt": "2026-11-27T22:57:58.653Z",
+      "url": "http://cms.localhost:8080/api/media/file/cms-live-preview.webp",
+      "thumbnailURL": null,
+      "filename": "cms-live-preview.webp",
+      "mimeType": "image/webp",
+      "filesize": 78640,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": 1,
+      "alt": "The CMS dashboard: the Portfolio and User Directory sites, each with its list of pages and a link to its settings.",
+      "updatedAt": "2026-11-27T22:57:58.644Z",
+      "createdAt": "2026-11-27T22:57:58.644Z",
+      "url": "http://cms.localhost:8080/api/media/file/cms-dashboard.webp",
+      "thumbnailURL": null,
+      "filename": "cms-dashboard.webp",
+      "mimeType": "image/webp",
+      "filesize": 33520,
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "fetchedAt": "snapshot"
+}

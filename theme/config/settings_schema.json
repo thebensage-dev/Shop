@@ -1,0 +1,21 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "TheBensage bridge",
+    "theme_version": "1.0.0",
+    "theme_author": "TheBensage",
+    "theme_documentation_url": "https://github.com/thebensage-dev/Shop",
+    "theme_support_url": "https://github.com/thebensage-dev/Shop"
+  },
+  {
+    "name": "Bridge",
+    "settings": [
+      {
+        "type": "text",
+        "id": "home_url",
+        "label": "Live site address",
+        "info": "Where visitors go when the site didn't say, e.g. https://shopify.example.com"
+      }
+    ]
+  }
+]

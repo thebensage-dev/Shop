@@ -1,0 +1,51 @@
+{%- comment -%}
+  This store's own pages are never shown: the storefront is the headless site (README, "The
+  bridge theme"). The site's Checkout button carries, after the #, where to go next (`go`, a
+  checkout address on this store) and which copy of the site sent the visitor (`site`, e.g.
+  http://shopify.localhost:8080), so local and live both come back to themselves.
+{%- endcomment -%}
+<script>
+  window.bridge = (function () {
+    var home = {{ settings.home_url | json }};
+    var homeHost = '';
+    try { homeHost = new URL(home).hostname; } catch (e) {}
+    
+    function okSite(value) {
+      try {
+        var u = new URL(value);
+        return /^https?:$/.test(u.protocol) &&
+          (u.hostname === homeHost || u.hostname === 'localhost' || /\.localhost$/.test(u.hostname));
+      } catch (e) { return false; }
+    }
+
+    function okGo(value) {
+      try {
+        var u = new URL(value, location.origin);
+        return u.origin === location.origin && /^\/(cart\/c|checkouts)\//.test(u.pathname);
+      } catch (e) { return false; }
+    }
+
+    var params = new URLSearchParams(location.hash.slice(1));
+    var site = params.get('site');
+    if (site && okSite(site)) localStorage.setItem('bridge_site', site);
+    var go = params.get('go');
+    if (go && okGo(go)) sessionStorage.setItem('bridge_go', go);
+
+    return {
+      leave: function () {
+        var next = sessionStorage.getItem('bridge_go');
+        sessionStorage.removeItem('bridge_go');
+        sessionStorage.removeItem('bridge_tries');
+        if (next && okGo(next)) return location.replace(next);
+        var base = localStorage.getItem('bridge_site');
+        if (!base || !okSite(base)) base = home;
+        if (!base) return;
+        var path = location.pathname;
+        if (/^\/policies\//.test(path)) path = '/privacy';
+        else if (path === '/collections/all') path = '/products';
+        else if (!/^\/(products|collections|cart|search|privacy)(\/|$)/.test(path)) path = '/';
+        location.replace(base.replace(/\/+$/, '') + path + (path === '/search' ? location.search : ''));
+      }
+    };
+  })();
+</script>
