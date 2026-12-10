@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { cartIsGone } from "@/lib/cart";
 import type { Cart, CartPayload } from "@/types/shopify";
 import { ShopifyError, storefront } from "./client";
@@ -87,9 +88,13 @@ const CART_LINES_REMOVE = `#graphql
   ${MONEY}
 ` as const;
 
+/** Shopify turned a cart change down (say, more than it has in stock): its message is for the
+ *  shopper. Any other ShopifyError is ours to log. */
+export class CartUserError extends ShopifyError {}
+
 function cartFrom(payload: CartPayload | null | undefined): Cart {
   if (payload?.userErrors.length) {
-    throw new ShopifyError(payload.userErrors.map((e) => e.message).join(" "));
+    throw new CartUserError(payload.userErrors.map((e) => e.message).join(" "));
   }
   if (!payload?.cart) throw new ShopifyError("Shopify returned no cart");
   return payload.cart;
@@ -109,11 +114,12 @@ async function rememberCart(id: string) {
   });
 }
 
-export async function getCart(): Promise<Cart | null> {
+/** The visitor's cart, read once per request (the header's count and the cart page share it). */
+export const getCart = cache(async (): Promise<Cart | null> => {
   const id = await cartId();
   if (!id) return null;
   return (await storefront(CART_QUERY, { id })).cart ?? null;
-}
+});
 
 export async function addToCart(variantId: string, quantity: number): Promise<Cart> {
   const lines = [{ merchandiseId: variantId, quantity }];

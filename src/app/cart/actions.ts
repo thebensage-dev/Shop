@@ -2,8 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getShopText } from "@/server/cms";
-import { addToCart, updateCartLine } from "@/server/shopify/cart";
-import { ShopifyError } from "@/server/shopify/client";
+import { addToCart, CartUserError, updateCartLine } from "@/server/shopify/cart";
 
 export type CartActionState = { ok: boolean; message: string } | null;
 
@@ -13,7 +12,9 @@ function quantityFrom(value: FormDataEntryValue | null, fallback: number) {
 }
 
 async function failure(error: unknown): Promise<CartActionState> {
-  if (error instanceof ShopifyError) return { ok: false, message: error.message };
+  // Shopify's own reasons (stock, a removed product) are shown; anything else is logged, and the
+  // shopper sees the CMS's general message.
+  if (error instanceof CartUserError) return { ok: false, message: error.message };
   console.error(error);
   return { ok: false, message: (await getShopText()).cartMessages.failed };
 }
@@ -36,13 +37,19 @@ export async function addToCartAction(
   return { ok: true, message: t.added };
 }
 
-export async function updateLineAction(formData: FormData) {
+/** A cart line's −, + or remove button (the pressed button sends its quantity). Null when it
+ *  worked; otherwise the reason, shown under the line. */
+export async function updateLineAction(
+  _previous: CartActionState,
+  formData: FormData,
+): Promise<CartActionState> {
   const lineId = formData.get("lineId");
-  if (typeof lineId !== "string") return;
+  if (typeof lineId !== "string") return null;
   try {
     await updateCartLine(lineId, quantityFrom(formData.get("quantity"), 1));
   } catch (error) {
-    await failure(error);
+    return await failure(error);
   }
   revalidatePath("/", "layout");
+  return null;
 }

@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Minus, Plus, Trash2 } from "lucide-react";
 import { ProductImage } from "@/components/ProductImage";
 import { formatMoney } from "@/lib/money";
 import type { Block } from "@thebensage-dev/cms-client";
 import { fill } from "@/server/cms";
 import type { CartLine } from "@/types/shopify";
-import { QuantityButton } from "./QuantityButton";
+import { LineControls } from "./LineControls";
 
 export function CartLineItem({
   line,
@@ -44,25 +43,11 @@ export function CartLineItem({
           </div>
           <p className="font-semibold">{formatMoney(line.cost.totalAmount)}</p>
         </div>
-        <div className="mt-auto flex items-center gap-2">
-          <QuantityButton lineId={line.id} quantity={line.quantity - 1} label={t.oneFewer}>
-            <Minus className="size-4" aria-hidden />
-          </QuantityButton>
-          <span className="w-8 text-center tabular-nums" aria-label={t.quantity}>
-            {line.quantity}
-          </span>
-          <QuantityButton lineId={line.id} quantity={line.quantity + 1} label={t.oneMore}>
-            <Plus className="size-4" aria-hidden />
-          </QuantityButton>
-          <span className="flex-1" />
-          <QuantityButton
-            lineId={line.id}
-            quantity={0}
-            label={fill(t.remove, { title: item.product.title })}
-          >
-            <Trash2 className="size-4" aria-hidden />
-          </QuantityButton>
-        </div>
+        <LineControls
+          lineId={line.id}
+          quantity={line.quantity}
+          labels={{ ...t, remove: fill(t.remove, { title: item.product.title }) }}
+        />
       </div>
     </li>
   );

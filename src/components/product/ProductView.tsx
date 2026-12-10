@@ -3,10 +3,10 @@
 import { useActionState, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, ShoppingCart } from "lucide-react";
+import type { Block } from "@thebensage-dev/cms-client";
 import { addToCartAction } from "@/app/cart/actions";
 import { Price } from "@/components/Price";
 import { useShopText } from "@/components/ShopText";
-import type { Block } from "@thebensage-dev/cms-client";
 import { findVariant, initialOptions, optionsForImage } from "@/lib/variants";
 import type { Product } from "@/types/shopify";
 import { OptionPicker } from "./OptionPicker";
