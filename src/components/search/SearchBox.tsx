@@ -204,7 +204,13 @@ export function SearchBox({
               type="submit"
               tabIndex={-1}
               className="link mt-1 w-full px-2 py-1.5 text-left text-sm"
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                // Send the form before closing the list: closing removes this button, and a
+                // button no longer on the page doesn't submit its form.
+                event.preventDefault();
+                event.currentTarget.form?.requestSubmit();
+                setOpen(false);
+              }}
             >
               {fill(t.seeAll, { search: value.trim() })}
             </button>

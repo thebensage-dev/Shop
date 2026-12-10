@@ -47,7 +47,7 @@ function Group({
               disabled={v.count === 0 && !v.selected}
               className="sr-only"
             />
-            <span className="toggle-chip">
+            <span className="toggle-chip [input:enabled+&]:cursor-pointer">
               {label(v.value)}
               <span className="text-xs text-foreground-muted tabular-nums">{v.count}</span>
             </span>
@@ -83,7 +83,7 @@ export function FilterPanel({
             defaultChecked={filters.inStock}
             className="sr-only"
           />
-          <span className="toggle-chip">
+          <span className="toggle-chip [input:enabled+&]:cursor-pointer">
             {t.inStockOnly}
             <span className="text-xs text-foreground-muted tabular-nums">{facets.inStock}</span>
           </span>

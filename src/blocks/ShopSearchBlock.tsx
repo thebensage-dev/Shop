@@ -103,17 +103,20 @@ export default async function ShopSearchBlock({ block, ctx }: BlockProps<"shopSe
 
           <div className="mt-subsection">
             {page.items.length > 0 ? (
-              <ProductGrid products={page.items} />
+              <ProductGrid products={page.items} headingLevel={2} />
             ) : (
-              <EmptyState icon={Search} title={t.noMatchesTitle}>
-                <p>{t.noMatchesBody}</p>
-                {hasFilters(filters) && (
-                  <p className="mt-3">
-                    <Link href={cleared} className="link">
+              <EmptyState
+                icon={Search}
+                title={t.noMatchesTitle}
+                action={
+                  hasFilters(filters) && (
+                    <Link href={cleared} className="btn">
                       {t.clearAll}
                     </Link>
-                  </p>
-                )}
+                  )
+                }
+              >
+                {t.noMatchesBody}
               </EmptyState>
             )}
           </div>

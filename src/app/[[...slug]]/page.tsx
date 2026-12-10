@@ -46,13 +46,21 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
   if (params.handle && has(page, "shopCollection")) {
     const collection = await getCollection(params.handle, sortOption(undefined));
-    return collection ? { title: collection.title, description: collection.description } : {};
+    if (!collection) return {};
+    return {
+      title: collection.title,
+      description: collection.description,
+      alternates: { canonical: `/collections/${collection.handle}` },
+      openGraph: { title: collection.title, description: collection.description },
+    };
   }
 
   const title = page.path === "/" ? undefined : page.meta?.title || page.title;
   return {
     ...(title && { title }),
     ...(page.meta?.description && { description: page.meta.description }),
+    // Filters, sort and page numbers make many addresses for one page: point search engines at one.
+    alternates: { canonical: page.path },
     ...(has(page, "shopCart") && { robots: { index: false } }),
   };
 }

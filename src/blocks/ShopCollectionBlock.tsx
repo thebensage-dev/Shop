@@ -32,7 +32,7 @@ export default async function ShopCollectionBlock({ block, ctx }: BlockProps<"sh
       </div>
       <div className="mt-subsection">
         {collection.products.length ? (
-          <ProductGrid products={collection.products} />
+          <ProductGrid products={collection.products} headingLevel={2} />
         ) : (
           <p className="text-foreground-muted">{t.empty}</p>
         )}

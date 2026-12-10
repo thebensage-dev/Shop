@@ -40,7 +40,7 @@ export default async function ShopCartBlock({ block, ctx }: BlockProps<"shopCart
               </Link>
             }
           >
-            <p>{t.emptyBody}</p>
+            {t.emptyBody}
           </EmptyState>
         </div>
       </>

@@ -26,7 +26,20 @@ function badges(product: Card, t: CardText) {
   ].slice(0, 2);
 }
 
-function ProductCard({ product, priority, t }: { product: Card; priority?: boolean; t: CardText }) {
+/** Heading level of each card's title: 2 when the grid sits straight under the page's h1, 3 under a section heading. */
+type CardHeading = 2 | 3;
+
+function ProductCard({
+  product,
+  priority,
+  heading: Heading,
+  t,
+}: {
+  product: Card;
+  priority?: boolean;
+  heading: "h2" | "h3";
+  t: CardText;
+}) {
   const { minVariantPrice, maxVariantPrice } = product.priceRange;
   const colours = colourValues(product.options);
   const features = featuresOf(product.tags).slice(0, CARD_FEATURES);
@@ -54,7 +67,7 @@ function ProductCard({ product, priority, t }: { product: Card; priority?: boole
       </div>
       <div className="flex flex-1 flex-col px-1 pt-3 pb-1">
         <p className="text-xs tracking-wide text-foreground-muted uppercase">{product.vendor}</p>
-        <h3 className="mt-1 font-medium group-hover:underline">{product.title}</h3>
+        <Heading className="mt-1 font-medium group-hover:underline">{product.title}</Heading>
         {colours.length > 1 && (
           <p className="mt-2 flex items-center gap-1.5">
             {colours.map((colour) => (
@@ -97,13 +110,24 @@ function ProductCard({ product, priority, t }: { product: Card; priority?: boole
   );
 }
 
-export async function ProductGrid({ products }: { products: Card[] }) {
+export async function ProductGrid({
+  products,
+  headingLevel = 3,
+}: {
+  products: Card[];
+  headingLevel?: CardHeading;
+}) {
   const { price, badges } = await getShopText();
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
       {products.map((product, i) => (
         <li key={product.id}>
-          <ProductCard product={product} priority={i < 4} t={{ price, badges }} />
+          <ProductCard
+            product={product}
+            priority={i < 4}
+            heading={headingLevel === 2 ? "h2" : "h3"}
+            t={{ price, badges }}
+          />
         </li>
       ))}
     </ul>

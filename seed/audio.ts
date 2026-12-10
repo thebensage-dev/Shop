@@ -25,7 +25,7 @@ export const AUDIO_PRODUCTS: SeedProduct[] = [
       ["Power", "Mains, 100–240 V"],
     ],
     stock: { Single: 24, "Stereo pair": 8 },
-    photo: "photo-1761384409444-2f8359d67a69",
+    photo: "photo-1703843943664-867123b25898",
   },
   {
     handle: "halo-two",
@@ -50,18 +50,22 @@ export const AUDIO_PRODUCTS: SeedProduct[] = [
     handle: "orbit-wall-speaker",
     title: "Orbit Wall Speaker",
     category: "speakers",
-    description: "A round speaker that hangs flat on the wall, with its cable hidden in the mount.",
-    details: ["Wall mount included", "Hidden cable channel", "Matches Halo for multi-room"],
+    description: "A compact speaker on a tilting wall bracket, with its cable hidden in the mount.",
+    details: [
+      "Tilting wall bracket included",
+      "Hidden cable channel",
+      "Matches Halo for multi-room",
+    ],
     price: "249.00",
     features: ["Wi-Fi", "AirPlay", "Stereo pairing"],
     specs: [
-      ["Dimensions", "240 mm diameter, 90 mm deep"],
+      ["Dimensions", "240 × 160 × 150 mm"],
       ["Weight", "2.6 kg"],
       ["Connectivity", "Wi-Fi 6"],
       ["Mounting", "Wall bracket, 4 screws"],
     ],
     stock: 3,
-    photo: "photo-1785571759224-460a8f1540fb",
+    photo: "photo-1767558715201-8d5658abcd0b",
   },
   {
     handle: "grain-bookshelf-speakers",
@@ -177,17 +181,18 @@ export const AUDIO_PRODUCTS: SeedProduct[] = [
     handle: "dot-speaker",
     title: "Dot Speaker",
     category: "portable",
-    description: "A small round Bluetooth speaker, the easiest way into the range.",
+    description:
+      "A small square Bluetooth speaker with a leather strap, the easiest way into the range.",
     details: ["8-hour battery", "Speakerphone", "USB-C charging"],
     price: "59.00",
     features: ["Bluetooth", "Battery"],
     specs: [
-      ["Dimensions", "90 mm diameter"],
+      ["Dimensions", "90 × 90 × 45 mm"],
       ["Weight", "0.3 kg"],
       ["Battery", "Up to 8 hours"],
     ],
     stock: 50,
-    photo: "photo-1586078875290-c22eb791ad5d",
+    photo: "photo-1582978571763-2d039e56f0c3",
   },
   // Home cinema
   {

@@ -13,7 +13,7 @@ export default async function ShopHeroBlock({ block, ctx }: BlockProps<"shopHero
       <div className="mx-auto max-w-3xl px-4 pt-20 pb-24 text-center sm:px-6 sm:pt-28 sm:pb-32">
         <span aria-hidden className="brand-rule reveal mx-auto" />
         {block.eyebrow && <p className="eyebrow reveal mt-5">{block.eyebrow}</p>}
-        <h1 className="title-display reveal mt-5" style={{ animationDelay: "80ms" }}>
+        <h1 className="title-display mt-5">
           {block.headline}
           {block.highlight && (
             <>

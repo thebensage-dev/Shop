@@ -202,6 +202,14 @@ describe("contentSecurityPolicy", () => {
     );
   });
 
+  it("allows only scripts with the nonce when there is one", () => {
+    const script = (csp: string) => csp.split("; ").find((d) => d.startsWith("script-src"));
+    expect(script(contentSecurityPolicy({ dev: false, nonce: "abc" }))).toBe(
+      "script-src 'self' 'nonce-abc' 'strict-dynamic'",
+    );
+    expect(script(contentSecurityPolicy({ dev: false }))).toBe("script-src 'self' 'unsafe-inline'");
+  });
+
   it("allows eval and websockets only in development", () => {
     expect(contentSecurityPolicy({ dev: false })).not.toMatch(/unsafe-eval|ws:/);
     expect(contentSecurityPolicy({ dev: true })).toMatch(/'unsafe-eval'.*ws:/);

@@ -47,7 +47,7 @@ export default async function ShopProductsBlock({ block, ctx }: BlockProps<"shop
       )}
       <div className="mt-subsection">
         {page.items.length ? (
-          <ProductGrid products={page.items} />
+          <ProductGrid products={page.items} headingLevel={block.title ? 3 : 2} />
         ) : (
           <p className="text-foreground-muted">{t.noProducts}</p>
         )}
