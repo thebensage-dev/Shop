@@ -4,13 +4,14 @@ import { crumbsWith } from "@/blocks/crumbs";
 import type { BlockProps } from "@/blocks/types";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductGrid } from "@/components/ProductGrid";
+import { ProductSpecs } from "@/components/product/ProductSpecs";
 import { ProductView } from "@/components/product/ProductView";
 import { getProduct, getRecommendations } from "@/server/shopify/catalog";
 
 export default async function ShopProductBlock({ block, ctx }: BlockProps<"shopProduct">) {
   const product = ctx.params.handle ? await getProduct(ctx.params.handle) : null;
   if (!product) notFound();
-  const recommendations = await getRecommendations(product.id).catch(() => []);
+  const recommendations = await getRecommendations(product.id, product.productType).catch(() => []);
   const t = block.labels;
   const path = `/products/${product.handle}`;
   const price = product.priceRange.minVariantPrice;
@@ -20,6 +21,8 @@ export default async function ShopProductBlock({ block, ctx }: BlockProps<"shopP
       <Breadcrumbs label={t.breadcrumb} crumbs={crumbsWith(ctx, { label: product.title, path })} />
 
       <ProductView product={product} labels={t} />
+
+      <ProductSpecs json={product.specs?.value} title={t.specsTitle} />
 
       {recommendations.length > 0 && (
         <section aria-labelledby="related" className="mt-section">

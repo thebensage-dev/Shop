@@ -10,24 +10,30 @@ Part of the [Infrastructure](https://github.com/thebensage-dev/Infrastructure) p
 
 ## Features
 
-| Route                   | Description                                 |
-| ----------------------- | ------------------------------------------- |
-| `/`                     | Homepage, collections and popular products  |
-| `/products`             | Product catalogue                           |
-| `/products/<handle>`    | Product details and options                 |
-| `/collections`          | All collections                             |
-| `/collections/<handle>` | Collection products                         |
-| `/search?q=`            | Product search                              |
-| `/cart`                 | Shopping cart and checkout                  |
-| `/health`               | Shopify connectivity check                  |
-| `/health/live`          | Application health check                    |
-| `/privacy`              | Redirects to the main site's privacy notice |
+| Route                   | Description                                                            |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `/`                     | Homepage: collections and products picked in the CMS                   |
+| `/products`             | Product catalogue, paged                                               |
+| `/products/<handle>`    | Product details, options, stock, tech specs and recommendations        |
+| `/collections`          | All collections                                                        |
+| `/collections/<handle>` | Collection products                                                    |
+| `/search`               | Shop all: search with suggestions, filters with counts, sort and pages |
+| `/api/suggest?q=`       | Search-as-you-type suggestions (Shopify's predictive search)           |
+| `/api/catalogue`        | Products and collections for the CMS's picker                          |
+| `/cart`                 | Shopping cart and checkout                                             |
+| `/health`               | Shopify connectivity check                                             |
+| `/health/live`          | Application health check                                               |
+| `/privacy`              | Redirects to the main site's privacy notice                            |
 
 ## How it works
 
 - **Shopify API:** All Storefront API requests run server-side through Shopify's `@shopify/storefront-api-client`. The API token is never exposed to the browser.
 - **Types:** `npm run codegen` (Shopify's `@shopify/api-codegen-preset`) generates the types of every `#graphql` query into `src/types/storefront.*.d.ts`, and the client returns them.
 - **Pages from the CMS:** Every page and every word of the site comes from the CMS (the Cms repo's `shop` site) through `@thebensage-dev/cms-client`, cached for a minute, as on the User Directory. One catch-all route (`src/app/[[...slug]]/page.tsx`) finds the CMS page for the address and draws its blocks: the shared ones, and the shop's own in `src/blocks/` (hero, products, collections, one collection, one product, search, cart), which read Shopify. Words every page shares (banner, sort menu, prices, cart messages, error page) are on the site's Shop tab. While the CMS can't be reached, the site uses `src/content/cms-snapshot.json` (`npm run content:snapshot` refreshes it). Product names, descriptions and photos come from Shopify.
+- **Search and filters:** `/search` shows every product on arrival. A search uses Shopify's own text search (best match first); the filters (category, features, price, brand, in stock) are worked out on the server from up to 250 products (`src/lib/facets.ts`), so each choice shows an exact count and Shopify's admin-only Search & Discovery set-up isn't needed. Within a group choices widen the results; across groups they narrow them. The search, filters, sort and page all live in the address. The search box suggests products and collections as you type.
+- **Tags:** Tags with a prefix are for the site: `feature:Wi-Fi` is a filter and a chip on cards, `badge:new` (`new`, `bestseller`, `limited`) a card badge (`src/lib/tags.ts`). Plain tags (the category, `audio`, `sale`) fill the smart collections.
+- **Stock and specs:** The audio products track stock (some sold out or low on purpose); cards and product pages say "Only 3 left" at 5 or fewer. Tech specs are the `custom.specs` JSON metafield, readable by the Storefront API.
+- **Picked by the CMS:** The homepage's products and collections are picked in the CMS (hand-picked products, a collection, or everything); its picker reads `/api/catalogue`, which only the CMS's origin may call from a browser.
 - **Cart:** Stored in Shopify, with its ID held in an HTTP-only `shop_cart` cookie.
 - **Checkout:** Uses Shopify's hosted checkout at `checkout.<domain>`.
 - **Security:** Content Security Policy is configured dynamically to allow the checkout domain.
@@ -143,16 +149,20 @@ Set `SHOPIFY_CHECKOUT_DOMAIN` to the connected checkout domain.
 
 The catalogue is maintained in Git rather than Shopify admin.
 
-| File                | Purpose                            |
-| ------------------- | ---------------------------------- |
-| `seed/catalogue.ts` | Products, variants and collections |
-| `theme/`            | Shopify bridge theme               |
+| File                | Purpose                                                          |
+| ------------------- | ---------------------------------------------------------------- |
+| `seed/catalogue.ts` | Merch products, collections and the tag, stock and specs helpers |
+| `seed/audio.ts`     | The Bensage Sound audio range                                    |
+| `theme/`            | Shopify bridge theme                                             |
 
 Current catalogue:
 
-- 16 products
-- 41 variants
-- 5 collections
+- 43 products: 16 merch (TheBensage) and 27 audio devices (Bensage Sound, a made-up brand): speakers, portable speakers, soundbars and subwoofers, headphones, components, accessories and sets
+- 75 variants, 53 photos
+- 13 collections
+- Stock tracked on the audio range: some products and variants are sold out or low on purpose, to show those states
+
+The app needs `read_inventory`, `write_inventory` and `read_locations` (in `shopify.app.toml`) to set stock. After changing scopes, run `npx shopify app deploy --allow-updates`, then step 5 of the setup (`app dev` until it says the scopes are granted, then `app dev clean`).
 
 Run the seed script:
 

@@ -4,8 +4,10 @@ import {
   productPhotos,
   PRODUCTS,
   productTags,
+  productType,
+  productVendor,
   variantCombinations,
-  VENDOR,
+  variantStock,
   type SeedProduct,
 } from "../seed/catalogue.ts";
 import {
@@ -35,6 +37,13 @@ function checkCatalogue() {
       const photos = Object.keys(product.photo);
       if (colours.join() !== photos.join()) {
         fail(`${product.title}: its photos (${photos.join(", ")}) don't match its colours.`);
+      }
+    }
+    if (product.stock !== undefined && typeof product.stock !== "number") {
+      for (const key of Object.keys(product.stock)) {
+        if (!product.options?.[0]?.values.includes(key)) {
+          fail(`${product.title}: stock "${key}" isn't a value of its first option.`);
+        }
       }
     }
     for (const key of Object.keys(product.priceBy ?? {})) {
@@ -88,7 +97,50 @@ function descriptionHtml(product: SeedProduct) {
   return `<p>${product.description}</p><ul>${items}</ul>`;
 }
 
-async function setProduct(admin: Admin, product: SeedProduct) {
+/** The store's first location: tracked stock is set there. */
+async function locationId(admin: Admin) {
+  const data = await admin<{ locations: { nodes: { id: string }[] } }>(
+    `{ locations(first: 1) { nodes { id } } }`,
+  );
+  const id = data.locations.nodes[0]?.id;
+  if (!id) fail("The store has no location to hold stock.");
+  return id;
+}
+
+/** custom.specs, readable by the Storefront API: the product page's tech specs. */
+async function ensureSpecsDefinition(admin: Admin) {
+  const existing = await admin<{ metafieldDefinitions: { nodes: { id: string }[] } }>(
+    `{ metafieldDefinitions(first: 1, ownerType: PRODUCT, namespace: "custom", key: "specs") { nodes { id } } }`,
+  );
+  if (existing.metafieldDefinitions.nodes.length) return;
+  const data = await admin<{ metafieldDefinitionCreate: UserErrors }>(
+    `
+      mutation Define($definition: MetafieldDefinitionInput!) {
+        metafieldDefinitionCreate(definition: $definition) {
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    `,
+    {
+      definition: {
+        name: "Tech specs",
+        namespace: "custom",
+        key: "specs",
+        type: "json",
+        ownerType: "PRODUCT",
+        description: "A list of { label, value } rows for the product page.",
+        access: { storefront: "PUBLIC_READ" },
+      },
+    },
+  );
+  check("The specs metafield definition", data.metafieldDefinitionCreate);
+  console.log("  ✔ Metafield definition: custom.specs");
+}
+
+async function setProduct(admin: Admin, product: SeedProduct, location: string) {
   const photos = productPhotos(product);
   const files = photos.map(({ colour, photo }) => ({
     originalSource: photoUrl(photo),
@@ -110,12 +162,17 @@ async function setProduct(admin: Admin, product: SeedProduct) {
         )
       : 0;
     const price = (firstOption && product.priceBy?.[combo[firstOption.name]]) || product.price;
+    const stock = variantStock(product, firstOption && combo[firstOption.name]);
     return {
       optionValues: Object.entries(combo).map(([optionName, name]) => ({ optionName, name })),
       price,
       compareAtPrice: product.compareAtPrice ?? null,
+      inventoryPolicy: "DENY",
+      ...(stock === undefined
+        ? {}
+        : { inventoryQuantities: [{ locationId: location, name: "available", quantity: stock }] }),
       inventoryItem: {
-        tracked: false,
+        tracked: stock !== undefined,
         sku: [product.handle, ...Object.values(combo)]
           .join("-")
           .toUpperCase()
@@ -145,9 +202,19 @@ async function setProduct(admin: Admin, product: SeedProduct) {
         title: product.title,
         handle: product.handle,
         descriptionHtml: descriptionHtml(product),
-        vendor: VENDOR,
-        productType: product.category,
+        vendor: productVendor(product),
+        productType: productType(product),
         tags: productTags(product),
+        metafields: product.specs
+          ? [
+              {
+                namespace: "custom",
+                key: "specs",
+                type: "json",
+                value: JSON.stringify(product.specs.map(([label, value]) => ({ label, value }))),
+              },
+            ]
+          : [],
         status: "ACTIVE",
         productOptions: options.map((o, position) => ({
           name: o.name,
@@ -237,6 +304,8 @@ async function seed() {
   const channels = await publications(admin);
   console.log(`Publishing to: ${channels.map((c) => c.name).join(", ") || "(no channels found)"}`);
   const channelIds = channels.map((c) => c.id);
+  await ensureSpecsDefinition(admin);
+  const location = await locationId(admin);
 
   const products = await existingHandles(admin, "products");
   const handles = new Set(PRODUCTS.map((p) => p.handle));
@@ -253,7 +322,7 @@ async function seed() {
       await publish(admin, existing, channelIds);
       continue;
     }
-    const id = await setProduct(admin, product);
+    const id = await setProduct(admin, product, location);
     await publish(admin, id, channelIds);
     products.set(product.handle, id);
     console.log(`  ✔ ${product.title}${existing ? " (rebuilt)" : ""}`);

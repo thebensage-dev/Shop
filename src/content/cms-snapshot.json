@@ -7,15 +7,15 @@
       "title": "TheBensage Store",
       "layout": [
         {
-          "id": "6b1afe57d950890001dde587",
+          "id": "6b1b1a69353bce0001d05f05",
           "eyebrow": "Sample store · Shopify",
-          "headline": "Everyday goods,",
+          "headline": "Sound for every room,",
           "highlight": "checked out on Shopify.",
-          "intro": "{name} is a demo: browse the catalogue, fill a cart and pay with a test card. Products, carts and orders live in Shopify; this site is the shop window.",
+          "intro": "{name} is a demo: speakers, headphones and hi-fi, plus a little merch. Browse, fill a cart and pay with a test card. Products, carts and orders live in Shopify; this site is the shop window.",
           "blockName": null,
           "actions": [
             {
-              "id": "6b1afe57d950890001dde585",
+              "id": "6b1b1a69353bce0001d05f03",
               "label": "Shop everything",
               "style": "primary",
               "size": "default",
@@ -34,7 +34,7 @@
               }
             },
             {
-              "id": "6b1afe57d950890001dde586",
+              "id": "6b1b1a69353bce0001d05f04",
               "label": "Browse collections",
               "style": "secondary",
               "size": "default",
@@ -56,12 +56,26 @@
           "blockType": "shopHero"
         },
         {
-          "id": "6b1afe57d950890001dde588",
+          "id": "6b1b1a69353bce0001d05f09",
           "eyebrow": "Collections",
-          "title": "Shop by collection",
-          "intro": "The catalogue grouped the way the store owner set it up in Shopify.",
-          "limit": 3,
+          "title": "Start with a room",
+          "intro": "Speakers for the whole home, sound for the screen, and headphones for everywhere else.",
+          "limit": null,
           "blockName": null,
+          "collections": [
+            {
+              "id": "6b1b1a69353bce0001d05f06",
+              "handle": "audio"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f07",
+              "handle": "home-cinema"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f08",
+              "handle": "headphones"
+            }
+          ],
           "blockType": "shopCollections",
           "labels": {
             "shopCollection": "Shop {title}",
@@ -69,16 +83,57 @@
           }
         },
         {
-          "id": "6b1afe57d950890001dde589",
-          "eyebrow": "Popular",
-          "title": "Popular right now",
-          "intro": "Shopify's best sellers, straight from the Storefront API.",
-          "limit": 8,
+          "id": "6b1b1a69353bce0001d05f12",
+          "eyebrow": "Featured",
+          "title": "Featured",
+          "intro": "A few favourites, picked in the CMS and priced live by Shopify.",
+          "source": "picked",
+          "collection": null,
+          "limit": null,
           "sortMenu": false,
           "blockName": null,
+          "products": [
+            {
+              "id": "6b1b1a69353bce0001d05f0a",
+              "handle": "living-room-set"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f0b",
+              "handle": "halo-one"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f0c",
+              "handle": "drift-portable-speaker"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f0d",
+              "handle": "contour-headphones"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f0e",
+              "handle": "stage-soundbar"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f0f",
+              "handle": "loop-earbuds"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f10",
+              "handle": "grain-bookshelf-speakers"
+            },
+            {
+              "id": "6b1b1a69353bce0001d05f11",
+              "handle": "hearth-turntable"
+            }
+          ],
           "blockType": "shopProducts",
           "labels": {
-            "noProducts": "No products yet. Run npm run seed to add the sample catalogue."
+            "noProducts": "No products yet. Run npm run seed to add the sample catalogue.",
+            "showing": "Showing {from}–{to} of {count}",
+            "pagination": "Pages",
+            "previous": "Previous",
+            "next": "Next",
+            "pageOf": "Page {page} of {pages}"
           }
         }
       ],
@@ -103,7 +158,7 @@
         "title": "TheBensage Store",
         "description": null
       },
-      "updatedAt": "2026-12-10T19:32:39.423Z",
+      "updatedAt": "2026-12-10T21:32:25.792Z",
       "createdAt": "2026-12-10T19:32:36.977Z",
       "_status": "published"
     },
@@ -188,6 +243,7 @@
           "intro": null,
           "limit": null,
           "blockName": null,
+          "collections": [],
           "blockType": "shopCollections",
           "labels": {
             "shopCollection": "Shop {title}",
@@ -276,7 +332,7 @@
           "id": "6b1afe57d950890001dde58a",
           "eyebrow": "Catalogue",
           "heading": null,
-          "intro": "{count} products across apparel, drinkware, desk and home.",
+          "intro": "{count} products: speakers, headphones and hi-fi, plus apparel, drinkware, desk and home.",
           "breadcrumbs": true,
           "breadcrumbsLabel": "Breadcrumb",
           "blockName": null,
@@ -288,12 +344,20 @@
           "eyebrow": null,
           "title": null,
           "intro": null,
+          "source": "all",
+          "collection": null,
           "limit": null,
           "sortMenu": true,
           "blockName": null,
+          "products": [],
           "blockType": "shopProducts",
           "labels": {
-            "noProducts": "No products yet. Run npm run seed to add the sample catalogue."
+            "noProducts": "No products yet. Run npm run seed to add the sample catalogue.",
+            "showing": "Showing {from}–{to} of {count}",
+            "pagination": "Pages",
+            "previous": "Previous",
+            "next": "Next",
+            "pageOf": "Page {page} of {pages}"
           }
         }
       ],
@@ -318,7 +382,7 @@
         "title": null,
         "description": null
       },
-      "updatedAt": "2026-12-10T19:32:40.037Z",
+      "updatedAt": "2026-12-10T21:32:26.947Z",
       "createdAt": "2026-12-10T19:32:37.271Z",
       "_status": "published"
     },
@@ -342,6 +406,10 @@
             "showPhoto": "Show photo {n} of {total}",
             "relatedEyebrow": "More to see",
             "relatedTitle": "You might also like",
+            "specsTitle": "Tech specs",
+            "features": "Features",
+            "lowStock": "Only {count} left",
+            "inStock": "In stock",
             "breadcrumb": "Breadcrumb"
           }
         }
@@ -373,20 +441,20 @@
         "title": null,
         "description": null
       },
-      "updatedAt": "2026-12-10T19:32:41.178Z",
+      "updatedAt": "2026-12-10T21:32:27.452Z",
       "createdAt": "2026-12-10T19:32:37.609Z",
       "_status": "published"
     },
     {
       "id": 22,
       "site": 3,
-      "title": "Search",
+      "title": "Shop all",
       "layout": [
         {
           "id": "6b1afe5bd950890001dde590",
           "eyebrow": "Catalogue",
           "heading": null,
-          "intro": "Search every product's name, description and tags.",
+          "intro": "Every product in one place. Search by name, or narrow it down by category, features, price and availability.",
           "breadcrumbs": true,
           "breadcrumbsLabel": "Breadcrumb",
           "blockName": null,
@@ -399,16 +467,41 @@
           "blockType": "shopSearch",
           "labels": {
             "label": "Search products",
-            "placeholder": "Mugs, hoodies, notebooks…",
+            "placeholder": "Speakers, headphones, mugs…",
             "button": "Search",
             "resultsOne": "{count} result for “{search}”",
             "resultsMany": "{count} results for “{search}”",
             "noMatchesTitle": "No matches",
-            "noMatchesBody": "Try a shorter word, or browse the collections."
+            "noMatchesBody": "Try fewer filters or a shorter word.",
+            "resultsAll": "{count} products",
+            "filters": "Filters",
+            "showFilters": "Filter",
+            "category": "Category",
+            "features": "Features",
+            "brand": "Brand",
+            "price": "Price",
+            "availability": "Availability",
+            "inStockOnly": "In stock only",
+            "priceUnder": "Under {max}",
+            "priceBetween": "{min} to {max}",
+            "priceOver": "{min} and over",
+            "apply": "Apply filters",
+            "clearAll": "Clear all",
+            "removeFilter": "Remove filter: {filter}",
+            "activeFilters": "Active filters",
+            "showing": "Showing {from}–{to} of {count}",
+            "pagination": "Pages",
+            "previous": "Previous",
+            "next": "Next",
+            "pageOf": "Page {page} of {pages}",
+            "suggestions": "Suggestions",
+            "suggestedProducts": "Products",
+            "suggestedCollections": "Collections",
+            "seeAll": "See all results for “{search}”"
           }
         }
       ],
-      "navLabel": "Search",
+      "navLabel": "Shop all",
       "icon": null,
       "cardLabel": null,
       "summary": null,
@@ -421,15 +514,15 @@
           "id": "6b1afe56d950890001dde583",
           "doc": 22,
           "url": "/search",
-          "label": "Search"
+          "label": "Shop all"
         }
       ],
       "parent": null,
       "meta": {
-        "title": null,
+        "title": "Shop all",
         "description": null
       },
-      "updatedAt": "2026-12-10T19:32:43.528Z",
+      "updatedAt": "2026-12-10T21:32:26.403Z",
       "createdAt": "2026-12-10T19:32:38.702Z",
       "_status": "published"
     }
@@ -897,6 +990,14 @@
         "from": "From",
         "was": "Was",
         "soldOut": "Sold out"
+      },
+      "badges": {
+        "new": "New",
+        "bestseller": "Bestseller",
+        "limited": "Limited edition",
+        "save": "Save {percent}%",
+        "colours": "{count} colours",
+        "lowStock": "Only {count} left"
       },
       "cartMessages": {
         "added": "Added to your cart.",

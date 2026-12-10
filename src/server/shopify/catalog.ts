@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import type { SortOption } from "@/lib/sort";
+import { sortOption, type SortOption } from "@/lib/sort";
 import { storefront } from "./client";
 import { COLLECTION, IMAGE, MONEY, PRODUCT_CARD, VARIANT } from "./fragments";
 
@@ -32,13 +32,8 @@ const PRODUCT_QUERY = `#graphql
       ...ProductCardFields
       description
       descriptionHtml
-      productType
-      tags
-      options {
-        name
-        optionValues {
-          name
-        }
+      specs: metafield(namespace: "custom", key: "specs") {
+        value
       }
       images(first: 10) {
         nodes {
@@ -104,10 +99,20 @@ const COLLECTION_QUERY = `#graphql
 
 export const getShop = cache(async () => (await storefront(SHOP_QUERY)).shop);
 
-export const getProducts = cache(async (sort: SortOption, first?: number, search?: string) => {
+/** The most products one Storefront query returns: the catalogue's ceiling for the search page's
+ *  filters, which are worked out here rather than by Shopify. */
+export const CATALOGUE_LIMIT = 250;
+
+/**
+ * Every product, in the sort's order, or the ones matching a search (Shopify's own text search,
+ * best match first when the sort is "featured"). The search page filters, counts and pages this
+ * list itself: Shopify's query syntax matches product types and stock loosely, and its own
+ * filters need the Search & Discovery app set up by hand in the admin.
+ */
+export const getProducts = cache(async (sort: SortOption, search?: string) => {
   const sortKey = search && sort.value === "featured" ? "RELEVANCE" : sort.products;
   const data = await storefront(PRODUCTS_QUERY, {
-    first: first ?? 48,
+    first: CATALOGUE_LIMIT,
     sortKey,
     reverse: sort.reverse,
     query: search || null,
@@ -115,13 +120,60 @@ export const getProducts = cache(async (sort: SortOption, first?: number, search
   return data.products.nodes;
 });
 
+/** Products by handle, in the order given; unknown handles are left out. */
+export async function getProductsByHandle(handles: string[]) {
+  const all = await getProducts(sortOption(undefined));
+  const byHandle = new Map(all.map((p) => [p.handle, p]));
+  return handles.flatMap((handle) => byHandle.get(handle) ?? []);
+}
+
+const SUGGESTIONS_QUERY = `#graphql
+  query Suggestions($query: String!) {
+    predictiveSearch(query: $query, limit: 5, types: [PRODUCT, COLLECTION]) {
+      products {
+        handle
+        title
+        featuredImage {
+          ...ImageFields
+        }
+        priceRange {
+          minVariantPrice {
+            ...MoneyFields
+          }
+        }
+      }
+      collections {
+        handle
+        title
+      }
+    }
+  }
+  ${IMAGE}
+  ${MONEY}
+` as const;
+
+/** Shopify's search-as-you-type: a few products and collections for a partial word. */
+export async function getSuggestions(query: string) {
+  const data = await storefront(SUGGESTIONS_QUERY, { query });
+  return {
+    products: data.predictiveSearch?.products ?? [],
+    collections: data.predictiveSearch?.collections ?? [],
+  };
+}
+
 export const getProduct = cache(
   async (handle: string) => (await storefront(PRODUCT_QUERY, { handle })).product ?? null,
 );
 
-export async function getRecommendations(productId: string) {
+/**
+ * Shopify's related products, the same kind first: a new store has no sales history to learn from,
+ * so Shopify's own order alone can put cables beside a subwoofer.
+ */
+export async function getRecommendations(productId: string, productType?: string) {
   const data = await storefront(RECOMMENDATIONS_QUERY, { productId });
-  return (data.productRecommendations ?? []).slice(0, 4);
+  const products = data.productRecommendations ?? [];
+  const same = products.filter((p) => p.productType === productType);
+  return [...same, ...products.filter((p) => p.productType !== productType)].slice(0, 4);
 }
 
 export const getCollections = cache(async () => {

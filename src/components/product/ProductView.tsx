@@ -3,10 +3,12 @@
 import { useActionState, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, ShoppingCart } from "lucide-react";
+import { fill } from "@thebensage-dev/cms-client";
 import type { Block } from "@thebensage-dev/cms-client";
 import { addToCartAction } from "@/app/cart/actions";
 import { Price } from "@/components/Price";
 import { useShopText } from "@/components/ShopText";
+import { featuresOf, lowStock } from "@/lib/tags";
 import { findVariant, initialOptions, optionsForImage } from "@/lib/variants";
 import type { Product } from "@/types/shopify";
 import { OptionPicker } from "./OptionPicker";
@@ -33,6 +35,8 @@ export function ProductView({
   };
   const photos = images.filter((image) => variants.some((v) => v.image?.url === image.url));
   const pickers = product.options.filter((o) => o.optionValues.length > 1);
+  const features = featuresOf(product.tags);
+  const left = variant ? lowStock(variant.availableForSale, variant.quantityAvailable) : null;
   const buttonLabel = !variant
     ? t.unavailable
     : !variant.availableForSale
@@ -55,6 +59,15 @@ export function ProductView({
         <span aria-hidden className="brand-rule" />
         <p className="eyebrow tone-secondary mt-4">{product.vendor}</p>
         <h1 className="title-page mt-eyebrow">{product.title}</h1>
+        {features.length > 0 && (
+          <ul aria-label={t.features} className="mt-4 flex flex-wrap gap-1.5">
+            {features.map((feature) => (
+              <li key={feature} className="tag text-foreground-muted">
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )}
         {variant ? (
           <Price
             className="mt-4 text-xl"
@@ -99,6 +112,11 @@ export function ProductView({
               {buttonLabel}
             </button>
           </div>
+          {variant?.availableForSale && (
+            <p className={`text-sm font-medium ${left ? "text-warning-ink" : "text-success-ink"}`}>
+              {left ? fill(t.lowStock, { count: left }) : t.inStock}
+            </p>
+          )}
           <p role="status" className="min-h-6 text-sm">
             {state?.ok && (
               <span className="inline-flex items-center gap-1 text-success-ink">

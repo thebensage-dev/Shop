@@ -20,7 +20,16 @@ export const PRODUCT_CARD = `#graphql
     handle
     title
     vendor
+    productType
+    tags
     availableForSale
+    totalInventory
+    options(first: 3) {
+      name
+      optionValues {
+        name
+      }
+    }
     featuredImage {
       ...ImageFields
     }
@@ -45,6 +54,7 @@ export const VARIANT = `#graphql
     id
     title
     availableForSale
+    quantityAvailable
     selectedOptions {
       name
       value

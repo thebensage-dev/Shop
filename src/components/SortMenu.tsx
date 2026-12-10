@@ -6,19 +6,23 @@ import { getShopText } from "@/server/cms";
 export async function SortMenu({
   path,
   current,
-  params = {},
+  params,
 }: {
   path: string;
   current: SortOption;
-  params?: Record<string, string>;
+  /** The rest of the address's query (search, filters), kept when the sort changes; the page
+   *  isn't, since a new order starts again at page 1. */
+  params?: URLSearchParams;
 }) {
   const t = (await getShopText()).sort;
   return (
     <nav aria-label={t.menu} className="flex flex-wrap items-center gap-2">
       <span className="text-sm text-foreground-muted">{t.label}</span>
       {SORT_OPTIONS.map((option) => {
-        const query = new URLSearchParams({ ...params, sort: option.value });
+        const query = new URLSearchParams(params);
+        query.delete("page");
         if (option.value === "featured") query.delete("sort");
+        else query.set("sort", option.value);
         const href = query.size ? `${path}?${query}` : path;
         const active = option.value === current.value;
         return (

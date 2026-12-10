@@ -9,7 +9,12 @@ import { getCollections } from "@/server/shopify/catalog";
 export default async function ShopCollectionsBlock({ block, ctx }: BlockProps<"shopCollections">) {
   const collections = await getCollections();
   if (collections.length === 0) return null;
-  const shown = block.limit ? collections.slice(0, block.limit) : collections;
+  // Picked collections in the editor's order; otherwise all of them, up to the limit.
+  const picked = (block.collections ?? []).flatMap(
+    ({ handle }) => collections.find((c) => c.handle === handle) ?? [],
+  );
+  const pool = picked.length ? picked : collections;
+  const shown = block.limit ? pool.slice(0, block.limit) : pool;
   const all = ctx.content.pages.find((page) =>
     page.layout?.some((b) => b.blockType === "shopCollections" && !b.limit),
   );

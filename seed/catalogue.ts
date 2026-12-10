@@ -1,6 +1,50 @@
-export const VENDOR = "TheBensage";
+import { AUDIO_PRODUCTS } from "./audio.ts";
 
-export type Category = "apparel" | "drinkware" | "desk" | "home";
+export const VENDOR = "TheBensage";
+/** The audio devices' brand: a made-up one, so the store has a second vendor to filter by. */
+export const AUDIO_VENDOR = "Bensage Sound";
+
+export type Category =
+  | "apparel"
+  | "drinkware"
+  | "desk"
+  | "home"
+  | "speakers"
+  | "portable"
+  | "home-cinema"
+  | "headphones"
+  | "components"
+  | "accessories"
+  | "sets";
+
+const AUDIO: Category[] = [
+  "speakers",
+  "portable",
+  "home-cinema",
+  "headphones",
+  "components",
+  "accessories",
+  "sets",
+];
+
+/** Shopify's product type: the search page's Category filter. */
+const TYPES: Record<Category, string> = {
+  apparel: "Apparel",
+  drinkware: "Drinkware",
+  desk: "Desk",
+  home: "Home",
+  speakers: "Speakers",
+  portable: "Portable speakers",
+  "home-cinema": "Soundbars",
+  headphones: "Headphones",
+  components: "Components",
+  accessories: "Accessories",
+  sets: "Sets",
+};
+
+/** Tags with a prefix are for the site: `feature:` ones are filters and card chips, `badge:` ones
+ *  the card's corner badge. Plain tags (the category, audio, sale) feed the smart collections. */
+export type Badge = "new" | "bestseller" | "limited";
 
 export type SeedOption = { name: string; values: string[] };
 
@@ -18,6 +62,14 @@ export type SeedProduct = {
   priceBy?: Record<string, string>;
   tags?: string[];
   photo: Photo | Record<string, Photo>;
+  /** Overrides the category's product type (a subwoofer in home cinema). */
+  type?: string;
+  features?: string[];
+  badges?: Badge[];
+  /** The product page's tech specs: Shopify metafield custom.specs. */
+  specs?: [label: string, value: string][];
+  /** Tracked stock, for all variants or by the first option's value. Left out: not tracked. */
+  stock?: number | Record<string, number>;
 };
 
 export type SeedCollection = {
@@ -51,6 +103,54 @@ export const COLLECTIONS: SeedCollection[] = [
     title: "Home",
     description: "Candles, bags, throws and prints.",
     tag: "home",
+  },
+  {
+    handle: "audio",
+    title: "All audio",
+    description: "Every Bensage Sound speaker, soundbar, headphone and component.",
+    tag: "audio",
+  },
+  {
+    handle: "speakers",
+    title: "Speakers",
+    description: "Wi-Fi speakers for every room, from bookshelf to floorstanding.",
+    tag: "speakers",
+  },
+  {
+    handle: "portable",
+    title: "Portable",
+    description: "Battery-powered speakers for the garden, the beach and the next room.",
+    tag: "portable",
+  },
+  {
+    handle: "home-cinema",
+    title: "Home cinema",
+    description: "Soundbars and subwoofers that make the TV sound like the cinema.",
+    tag: "home-cinema",
+  },
+  {
+    handle: "headphones",
+    title: "Headphones",
+    description: "Over-ear, wired and in-ear, with or without noise cancelling.",
+    tag: "headphones",
+  },
+  {
+    handle: "components",
+    title: "Components",
+    description: "Turntables and amplifiers for the speakers you already have.",
+    tag: "components",
+  },
+  {
+    handle: "accessories",
+    title: "Accessories",
+    description: "Stands, cables and chargers.",
+    tag: "accessories",
+  },
+  {
+    handle: "sets",
+    title: "Sets",
+    description: "Speakers chosen to work together, for less than buying them apart.",
+    tag: "sets",
   },
   {
     handle: "sale",
@@ -241,6 +341,7 @@ export const PRODUCTS: SeedProduct[] = [
     priceBy: { A3: "25.00", A2: "35.00" },
     photo: "photo-1534986622832-777a66b043bc",
   },
+  ...AUDIO_PRODUCTS,
 ];
 
 export function photoUrl(photo: Photo) {
@@ -260,6 +361,32 @@ export function variantCombinations(options: SeedOption[] = []): Record<string, 
   );
 }
 
+export function isAudio(product: SeedProduct) {
+  return AUDIO.includes(product.category);
+}
+
+export function productType(product: SeedProduct) {
+  return product.type ?? TYPES[product.category];
+}
+
+export function productVendor(product: SeedProduct) {
+  return isAudio(product) ? AUDIO_VENDOR : VENDOR;
+}
+
 export function productTags(product: SeedProduct): string[] {
-  return [product.category, ...(product.compareAtPrice ? ["sale"] : []), ...(product.tags ?? [])];
+  return [
+    product.category,
+    ...(isAudio(product) ? ["audio"] : []),
+    ...(product.compareAtPrice ? ["sale"] : []),
+    ...(product.tags ?? []),
+    ...(product.features ?? []).map((f) => `feature:${f}`),
+    ...(product.badges ?? []).map((b) => `badge:${b}`),
+  ];
+}
+
+/** Stock for one variant, by its first option's value; undefined when stock isn't tracked. */
+export function variantStock(product: SeedProduct, firstValue?: string): number | undefined {
+  if (product.stock === undefined) return undefined;
+  if (typeof product.stock === "number") return product.stock;
+  return (firstValue && product.stock[firstValue]) || 0;
 }
