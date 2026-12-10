@@ -15,8 +15,13 @@ export default async function ShopCollectionsBlock({ block, ctx }: BlockProps<"s
   );
   const pool = picked.length ? picked : collections;
   const shown = block.limit ? pool.slice(0, block.limit) : pool;
-  const all = ctx.content.pages.find((page) =>
-    page.layout?.some((b) => b.blockType === "shopCollections" && !b.limit),
+  // The page listing every collection: another page whose block neither limits nor picks.
+  const all = ctx.content.pages.find(
+    (page) =>
+      page.path !== ctx.page.path &&
+      page.layout?.some(
+        (b) => b.blockType === "shopCollections" && !b.limit && !b.collections?.length,
+      ),
   );
   return (
     <Section
